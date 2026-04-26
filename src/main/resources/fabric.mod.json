@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "sprint_jump_nerf",
+  "version": "${version}",
+  "name": "Sprint jump nerf",
+  "description": "Removes boost from sprint-jumping",
+  "authors": [],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/sprint_jump_nerf/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "com.github.galatynf.sprint_jump_nerf.client.Sprint_jump_nerfDataGenerator"
+    ],
+    "main": [
+      "com.github.galatynf.sprint_jump_nerf.Sprint_jump_nerf"
+    ]
+  },
+  "mixins": [
+    "sprint_jump_nerf.mixins.json",
+    {
+      "config": "sprint_jump_nerf.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
